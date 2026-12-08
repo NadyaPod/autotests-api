@@ -8,12 +8,12 @@ import course_service_pb2_grpc  # Сгенерированный класс дл
 
 # Реализация gRPC-сервиса
 class CourseServiceServicer(course_service_pb2_grpc.CourseServiceServicer):
-    """Реализация методов gRPC-сервиса UserService"""
+    """Реализация методов gRPC-сервиса CourseService"""
 
     def GetCourse(self, request, context):
-        """Метод GetUser обрабатывает входящий запрос"""
-        title="Автотесты API"
-        description="Будем изучать написание API автотестов"
+        """Метод GetCourse обрабатывает входящий запрос"""
+        title = "Автотесты API"
+        description = "Будем изучать написание API автотестов"
 
         print(f'Получен запрос к методу GetCourse: {request.course_id}, {title}, {description}')
 
@@ -28,7 +28,7 @@ def serve():
     # Создаем сервер с использованием пула потоков (до 10 потоков)
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
 
-    # Регистрируем сервис UserService на сервере
+    # Регистрируем сервис CourseService на сервере
     course_service_pb2_grpc.add_CourseServiceServicer_to_server(CourseServiceServicer(), server)
 
     # Настраиваем сервер для прослушивания порта 50051
